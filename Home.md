@@ -1,6 +1,7 @@
 1. Login to kafka node and sudo to root user
 2. Install docker
-```sudo yum install -y yum-utils \   device-mapper-persistent-data \   lvm2
+```
+sudo yum install -y yum-utils \   device-mapper-persistent-data \   lvm2
 
 sudo yum-config-manager \     --add-repo \     https://download.docker.com/linux/centos/docker-ce.repo
 
