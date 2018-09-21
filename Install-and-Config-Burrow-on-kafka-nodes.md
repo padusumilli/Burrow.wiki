@@ -13,7 +13,7 @@ sudo systemctl enable docker
 
 systemctl list-unit-files
 ```
-3. Create docker-compose.yml file in ~/burrow directory
+3. Create `docker-compose.yml` file in `~/burrow` directory and create `~/burrow/tmp` directory
 ```
 version: "3.1"
 services:
@@ -25,7 +25,7 @@ services:
     ports:
       - 8000:8000
 ```
-4. Create burrow config file burrow.toml in ~/burrow/config directory. Update the zookeeper and kafka addresses. 
+4. Create burrow config file `burrow.toml` in `~/burrow/config` directory. Update the zookeeper and kafka addresses. 
 ```
 [general]
 pidfile="burrow.pid"  # file in which id of running process will be stored
@@ -74,7 +74,7 @@ docker swarm init
 
 docker stack deploy burrow --compose-file docker-compose.yml
 ```
-6. Add burrow.py checks to datadog-agent/checks.d/
+6. Add `burrow.py` checks to `datadog-agent/checks.d/`
 ```
 # stdlib
 from urlparse import urljoin
