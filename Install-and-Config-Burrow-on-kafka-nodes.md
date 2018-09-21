@@ -88,7 +88,7 @@ from checks import AgentCheck
 
 SERVICE_CHECK_NAME = 'burrow.can_connect'
 
-DEFAULT_BURROW_URI = 'http://localhost:8000'
+DEFAULT_BURROW_URI = 'http://127.0.0.1:8000'
 
 CLUSTER_ENDPOINT = '/v3/kafka'
 
@@ -322,7 +322,7 @@ class BurrowCheck(AgentCheck):
 ```
 init_config:
 instances:
-  - burrow_uri: http://localhost:8000
+  - burrow_uri: http://127.0.0.1:8000
     clusters:
       - local
  ```
