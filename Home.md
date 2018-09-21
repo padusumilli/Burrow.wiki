@@ -1,6 +1,6 @@
 1. Login to kafka node and sudo to root user
 2. Install docker
-`sudo yum install -y yum-utils \   device-mapper-persistent-data \   lvm2
+```sudo yum install -y yum-utils \   device-mapper-persistent-data \   lvm2
 
 sudo yum-config-manager \     --add-repo \     https://download.docker.com/linux/centos/docker-ce.repo
 
@@ -10,9 +10,10 @@ sudo systemctl start docker
 
 sudo systemctl enable docker
 
-systemctl list-unit-files`
+systemctl list-unit-files
+```
 3. Create docker-compose.yml file in ~/burrow directory
-`
+```
 version: "3.1"
 services:
   burrow:
@@ -22,9 +23,9 @@ services:
       - ./tmp:/var/tmp/burrow
     ports:
       - 8000:8000
-`
+```
 4. Create burrow config file burrow.toml in ~/burrow/config directory. Update the zookeeper and kafka addresses. 
-`
+```
 [general]
 pidfile="burrow.pid"  # file in which id of running process will be stored
 stdout-logfile="burrow.out" #file path and name to redirect stdout and stderr into.
@@ -65,15 +66,15 @@ expire-group=604800
 
 [httpserver.default]
 address=":8000"
-`
+```
 5. Run burrow as swarm service
-`
+```
 docker swarm init 
 
 docker stack deploy burrow --compose-file docker-compose.yml
-`
+```
 6. Add burrow.py checks to datadog-agent/checks.d/
-`
+```
 # stdlib
 from urlparse import urljoin
 
@@ -315,14 +316,14 @@ class BurrowCheck(AgentCheck):
             self.log.debug('Connection to %s was successful' % url)
 
         return response_json
-`
+```
 7. Add burrow to datadog config
-`
+```
 init_config:
 instances:
   - burrow_uri: http://localhost:8000
     clusters:
       - local
- `
+ ```
 8. Restart datadog service
 9. Verify burrow metrics are collected and pushed.1. 
